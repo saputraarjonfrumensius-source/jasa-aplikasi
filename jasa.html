@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>DiframaDev — Dasbor Jasa Mobile App & Website (Tim 3 Pengembang)</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Konfigurasi Tailwind Custom -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#141d31',
+                            900: '#0d1424',
+                            950: '#070b14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Efek Gelembung Organik, Spring Bounce, Ripple Sentuhan & MacBook Dock -->
+    <style>
+        /* Kurva pegas elastis ala macOS / iOS */
+        :root {
+            --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --smooth-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Latar belakang gelembung kaca melayang lembut */
+        .ambient-bubble {
+            position: fixed;
+            border-radius: 9999px;
+            pointer-events: none;
+            filter: blur(65px);
+            z-index: 0;
+            animation: floatOrganic 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatOrganic {
+            0% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            50% {
+                transform: translate3d(28px, -32px, 0) scale(1.08);
+            }
+            100% {
+                transform: translate3d(-22px, 24px, 0) scale(0.95);
+            }
+        }
+
+        /* Kartu & Tombol Gelembung Elastis (Bubble Jelly Bounce) */
+        .bubble-card {
+            transition: transform 0.45s var(--spring-bounce), box-shadow 0.4s var(--smooth-fluid), border-color 0.3s ease;
+            will-change: transform;
+        }
+
+        .bubble-card:hover {
+            transform: translateY(-5px) scale(1.012);
+        }
+
+        .bubble-card:active {
+            transform: scale(0.975);
+        }
+
+        .bubble-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s var(--spring-bounce), box-shadow 0.35s ease, background-color 0.25s ease;
+            will-change: transform;
+        }
+
+        .bubble-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        .bubble-btn:active {
+            transform: scale(0.93);
+        }
+
+        /* Animasi Riak Gelembung Air/Kaca saat Kursor Klik atau Jari Menyentuh Layar HP */
+        .touch-ripple-bubble {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0.2);
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(99, 102, 241, 0.35) 55%, rgba(34, 211, 238, 0.1) 80%, transparent 100%);
+            box-shadow: 0 0 18px rgba(99, 102, 241, 0.45), inset 0 0 10px rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            z-index: 9999;
+            animation: bubblePopWave 0.75s var(--smooth-fluid) forwards;
+        }
+
+        @keyframes bubblePopWave {
+            0% {
+                opacity: 0.95;
+                transform: translate(-50%, -50%) scale(0.25);
+            }
+            55% {
+                opacity: 0.65;
+                transform: translate(-50%, -50%) scale(1.15);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.75);
+            }
+        }
+
+        /* Gelembung Mikro Melayang saat Hover/Touch Bergerak */
+        .micro-spark-bubble {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.85), rgba(129, 140, 248, 0.35));
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            z-index: 9998;
+            animation: microBubbleRise 0.85s ease-out forwards;
+        }
+
+        @keyframes microBubbleRise {
+            0% {
+                opacity: 0.85;
+                transform: translate(-50%, -50%) scale(0.6);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx)), calc(-50% - 36px)) scale(1.25);
+            }
+        }
+
+        /* MacBook / macOS Floating Dock Magnification */
+        .mac-dock-container {
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: 0 20px 45px -12px rgba(7, 11, 20, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+        }
+
+        .mac-dock-item {
+            transition: transform 0.28s var(--spring-bounce), margin 0.28s var(--spring-bounce), box-shadow 0.3s ease;
+            transform-origin: bottom center;
+            will-change: transform;
+        }
+
+        .mac-dock-item .dock-tooltip {
+            opacity: 0;
+            transform: translateY(6px) scale(0.9);
+            transition: all 0.25s var(--spring-bounce);
+            pointer-events: none;
+        }
+
+        .mac-dock-item:hover .dock-tooltip,
+        .mac-dock-item.is-magnified .dock-tooltip {
+            opacity: 1;
+            transform: translateY(-6px) scale(1);
+        }
+
+        /* Jelly Animation saat Dock Ditekan */
+        @keyframes jellySquish {
+            0% { transform: scale(1, 1); }
+            30% { transform: scale(1.22, 0.82); }
+            50% { transform: scale(0.88, 1.15); }
+            75% { transform: scale(1.08, 0.94); }
+            100% { transform: scale(1, 1); }
+        }
+
+        .jelly-active {
+            animation: jellySquish 0.52s var(--spring-bounce);
+        }
+
+        /* Sembunyikan scrollbar horizontal pada dock di layar kecil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden transition-colors duration-300 pb-28">
+
+    <!-- Ambient Floating Glass Bubbles (Latar Belakang Organik) -->
+    <div class="ambient-bubble w-80 h-80 bg-indigo-500/15 dark:bg-indigo-600/20 -top-16 -left-16" style="animation-delay: 0s;"></div>
+    <div class="ambient-bubble w-96 h-96 bg-cyan-400/15 dark:bg-cyan-500/15 top-1/3 -right-24" style="animation-delay: -4s;"></div>
+    <div class="ambient-bubble w-72 h-72 bg-purple-500/15 dark:bg-purple-600/15 bottom-12 left-1/4" style="animation-delay: -8s;"></div>
+
+    <!-- Container Utama -->
+    <div class="flex min-h-screen relative z-10">
+        
+        <!-- Overlay Mobile Sidebar -->
+        <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-30 hidden lg:hidden transition-opacity"></div>
+
+        <!-- Sidebar Navigasi -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-r border-slate-200/80 dark:border-slate-800/80 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
+            <div>
+                <!-- Brand Logo -->
+                <div class="h-20 flex items-center justify-between px-6 border-b border-slate-200/80 dark:border-slate-800/80">
+                    <div class="flex items-center gap-3">
+                        <div class="bubble-btn w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                            <i data-lucide="code-2" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white block leading-none">DiframaDev<span class="text-indigo-500 dark:text-indigo-400">.io</span></span>
+                            <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 tracking-wider uppercase mt-1 block">Tim 3 Pengembang</span>
+                        </div>
+                    </div>
+                    <button onclick="toggleSidebar()" class="bubble-btn lg:hidden text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-2 rounded-xl">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Menu Navigasi -->
+                <div class="p-4 space-y-2">
+                    <p class="px-3 text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">Menu Dasbor</p>
+                    
+                    <button onclick="switchTab('overview')" id="nav-overview" class="bubble-btn nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-semibold bg-indigo-600/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25">
+                        <i data-lucide="pie-chart" class="w-4 h-4"></i>
+                        <span>Ringkasan Dasbor</span>
+                    </button>
+
+                    <button onclick="switchTab('projects')" id="nav-projects" class="bubble-btn nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                        <div class="flex items-center gap-3.5">
+                            <i data-lucide="kanban" class="w-4 h-4"></i>
+                            <span>Papan Sprint Kanban</span>
+                        </div>
+                        <span id="sidebarProjectCount" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">6</span>
+                    </button>
+
+                    <button onclick="switchTab('estimator')" id="nav-estimator" class="bubble-btn nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                        <div class="flex items-center gap-3.5">
+                            <i data-lucide="calculator" class="w-4 h-4"></i>
+                            <span>Kalkulator Penawaran</span>
+                        </div>
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Live</span>
+                    </button>
+
+                    <button onclick="switchTab('team')" id="nav-team" class="bubble-btn nav-btn w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                        <div class="flex items-center gap-3.5">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                            <span>Anggota Kelompok</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold uppercase rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">3 Inti</span>
+                    </button>
+
+                    <button onclick="switchTab('clients')" id="nav-clients" class="bubble-btn nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                        <i data-lucide="building-2" class="w-4 h-4"></i>
+                        <span>Klien & Prospek</span>
+                    </button>
+
+                    <button onclick="switchTab('catalog')" id="nav-catalog" class="bubble-btn nav-btn w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100/80 dark:hover:bg-slate-800/60">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        <span>Katalog Layanan</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Identitas 3 Anggota Kelompok di Sidebar -->
+            <div onclick="switchTab('team')" class="bubble-card cursor-pointer p-4 m-4 rounded-3xl bg-gradient-to-br from-indigo-50/90 to-cyan-50/60 dark:from-slate-850/95 dark:to-slate-900/95 border border-indigo-200/80 dark:border-indigo-500/25 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tim Kelompok
+                    </span>
+                    <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-300">3 Orang &rarr;</span>
+                </div>
+                <p class="text-xs font-semibold text-slate-800 dark:text-slate-200 leading-snug">Dikembangkan bersama oleh 3 anggota kelompok inti DiframaDev</p>
+                <div class="mt-3 flex items-center justify-between">
+                    <div id="sidebarAvatars" class="flex -space-x-2 overflow-hidden">
+                        <!-- Diisi otomatis via JS -->
+                    </div>
+                    <span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">Aktif 2026</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Area Konten Utama -->
+        <div class="flex-1 flex flex-col min-w-0">
+            
+            <!-- Top Header Navbar -->
+            <header class="h-20 bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 sticky top-0 z-20 px-4 sm:px-8 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <button onclick="toggleSidebar()" class="bubble-btn lg:hidden p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h1 id="pageTitle" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Ringkasan Dasbor</h1>
+                            <button onclick="switchTab('team')" class="bubble-btn hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-indigo-500/10 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25">
+                                <i data-lucide="users" class="w-3 h-3"></i>
+                                <span>3 Anggota Kelompok</span>
+                            </button>
+                        </div>
+                        <p id="pageSubtitle" class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Jasa Pengembangan Aplikasi Mobile & Website • Kolaborasi Tim 3 Pengembang</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Quick Search (Desktop) -->
+                    <div class="relative hidden xl:block">
+                        <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="globalSearch" onkeyup="handleGlobalSearch(this.value)" placeholder="Cari proyek atau klien..." class="w-56 bg-slate-100/90 dark:bg-slate-850/90 border border-slate-200 dark:border-slate-700/70 rounded-2xl pl-9 pr-4 py-2 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
+                    </div>
+
+                    <!-- Toggle Dark / Light Mode -->
+                    <button onclick="toggleTheme()" title="Ganti Tema Gelap / Terang" class="bubble-btn p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-700/70 text-slate-600 dark:text-slate-300 hover:border-indigo-500/50">
+                        <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                        <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 block dark:hidden text-indigo-600"></i>
+                    </button>
+
+                    <!-- Tombol Anggota Kelompok -->
+                    <button onclick="switchTab('team')" class="bubble-btn hidden md:flex items-center gap-2 bg-slate-100 dark:bg-slate-850 hover:bg-slate-200/80 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 text-xs font-semibold px-3.5 py-2.5 rounded-2xl">
+                        <i data-lucide="users" class="w-4 h-4 text-indigo-500"></i>
+                        <span>Tim (3 Orang)</span>
+                    </button>
+
+                    <!-- Tombol CTA Utama -->
+                    <button onclick="openNewProjectModal()" class="bubble-btn flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-lg shadow-indigo-600/25">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Proyek Baru</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="flex-1 p-4 sm:p-8 max-w-[1600px] w-full mx-auto space-y-8">
+
+                <!-- Banner Informasi Kolaborasi 3 Anggota Kelompok -->
+                <div class="bubble-card bg-gradient-to-r from-indigo-600/10 via-purple-600/10 to-cyan-500/10 dark:from-indigo-500/15 dark:via-purple-500/10 dark:to-cyan-500/15 border border-indigo-500/25 rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 backdrop-blur-md">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-600/25">
+                            <i data-lucide="git-merge" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Kolaborasi Tim 3 Pengembang</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">DiframaDev Group</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-0.5">
+                                Dasbor jasa pengembangan aplikasi Mobile & Website ini dirancang dan dibangun bersama oleh <strong class="text-slate-900 dark:text-white">3 anggota kelompok</strong> dengan pembagian peran UI/UX, Frontend Web, dan Mobile & Backend.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="switchTab('team')" class="bubble-btn shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-600/20">
+                        <i data-lucide="user-check" class="w-4 h-4"></i>
+                        <span>Profil 3 Anggota</span>
+                    </button>
+                </div>
+
+                <!-- ==================== TAB 1: RINGKASAN DASBOR (OVERVIEW) ==================== -->
+                <section id="tab-overview" class="tab-content space-y-8">
+                    
+                    <!-- KPI Cards Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+                        <!-- KPI 1: Pendapatan -->
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-5 hover:border-indigo-500/40 group shadow-sm dark:shadow-none">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Pendapatan Proyek</p>
+                                    <h3 id="kpiRevenue" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2 font-mono tracking-tight">Rp 144.500.000</h3>
+                                </div>
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-300">
+                                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center gap-2 text-xs">
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                                    <i data-lucide="trending-up" class="w-3 h-3"></i> +18.4%
+                                </span>
+                                <span class="text-slate-500">akumulasi kontrak aktif</span>
+                            </div>
+                        </div>
+
+                        <!-- KPI 2: Proyek Aktif -->
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-5 hover:border-indigo-500/40 group shadow-sm dark:shadow-none">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Proyek Berjalan</p>
+                                    <h3 id="kpiActiveProjects" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">6 Proyek</h3>
+                                </div>
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform duration-300">
+                                    <i data-lucide="smartphone" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                                <span id="kpiProjectBreakdown" class="text-indigo-600 dark:text-indigo-400 font-bold">3 Mobile App • 3 Website</span>
+                            </div>
+                        </div>
+
+                        <!-- KPI 3: Klien Puas -->
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-5 hover:border-indigo-500/40 group shadow-sm dark:shadow-none">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Klien Puas & Mitra</p>
+                                    <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">18 Klien</h3>
+                                </div>
+                                <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-400 group-hover:scale-110 transition-transform duration-300">
+                                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center gap-2 text-xs">
+                                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 font-bold">Rating 4.9 / 5.0</span>
+                                <span class="text-slate-500">kepuasan rilis aplikasi</span>
+                            </div>
+                        </div>
+
+                        <!-- KPI 4: Ketepatan Sprint -->
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-5 hover:border-indigo-500/40 group shadow-sm dark:shadow-none">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Ketepatan Sprint Tim</p>
+                                    <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">97.2%</h3>
+                                </div>
+                                <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform duration-300">
+                                    <i data-lucide="rocket" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                                <span class="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> On-Schedule
+                                </span>
+                                <span>kolaborasi 3 pengembang</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grafik Visualisasi Data -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Chart 1: Pendapatan Bulanan Mobile App vs Website -->
+                        <div class="bubble-card lg:col-span-2 bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 shadow-sm dark:shadow-none">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                                <div>
+                                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Tren Pendapatan Jasa Pengembangan</h2>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Perbandingan omzet Mobile App (Android/iOS) vs Website & Sistem Web</p>
+                                </div>
+                                <div class="flex items-center gap-4 text-xs font-semibold">
+                                    <span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300"><span class="w-3 h-3 rounded-full bg-indigo-500"></span> Mobile App</span>
+                                    <span class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300"><span class="w-3 h-3 rounded-full bg-cyan-400"></span> Website</span>
+                                </div>
+                            </div>
+                            <div class="relative h-72 w-full">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: Distribusi Tech Stack -->
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 flex flex-col justify-between shadow-sm dark:shadow-none">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900 dark:text-white">Distribusi Tech Stack Tim</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Teknologi utama yang dikuasai kelompok</p>
+                            </div>
+                            <div class="relative h-56 w-full flex items-center justify-center">
+                                <canvas id="techStackChart"></canvas>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-slate-200 dark:border-slate-800/80 text-xs">
+                                <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-slate-100/90 dark:bg-slate-850">
+                                    <span class="text-slate-600 dark:text-slate-400">Flutter Mobile</span>
+                                    <span class="font-bold text-indigo-600 dark:text-indigo-400">38%</span>
+                                </div>
+                                <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-slate-100/90 dark:bg-slate-850">
+                                    <span class="text-slate-600 dark:text-slate-400">Next.js / React</span>
+                                    <span class="font-bold text-cyan-600 dark:text-cyan-400">29%</span>
+                                </div>
+                                <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-slate-100/90 dark:bg-slate-850">
+                                    <span class="text-slate-600 dark:text-slate-400">Laravel / API</span>
+                                    <span class="font-bold text-emerald-600 dark:text-emerald-400">21%</span>
+                                </div>
+                                <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-slate-100/90 dark:bg-slate-850">
+                                    <span class="text-slate-600 dark:text-slate-400">Native iOS</span>
+                                    <span class="font-bold text-purple-600 dark:text-purple-400">12%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Proyek Berjalan -->
+                    <div class="bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 rounded-3xl overflow-hidden shadow-sm dark:shadow-none">
+                        <div class="p-6 border-b border-slate-200/80 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900 dark:text-white">Daftar Proyek Aktif & Terbaru</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Sentuh atau klik tombol "+15%" untuk simulasi pembaruan progres sprint</p>
+                            </div>
+                            
+                            <!-- Filter Kategori -->
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="filterProjects('Semua')" class="bubble-btn filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-md shadow-indigo-600/20">Semua</button>
+                                <button onclick="filterProjects('Mobile App')" class="bubble-btn filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5">
+                                    <i data-lucide="smartphone" class="w-3.5 h-3.5 text-indigo-500"></i> Mobile App
+                                </button>
+                                <button onclick="filterProjects('Website')" class="bubble-btn filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center gap-1.5">
+                                    <i data-lucide="globe" class="w-3.5 h-3.5 text-cyan-500"></i> Website
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-200 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-950/40 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                        <th class="py-3.5 px-6">Nama Proyek & Klien</th>
+                                        <th class="py-3.5 px-4">Kategori & Stack</th>
+                                        <th class="py-3.5 px-4">Progres Sprint</th>
+                                        <th class="py-3.5 px-4">Tahap</th>
+                                        <th class="py-3.5 px-4">Deadline</th>
+                                        <th class="py-3.5 px-4 text-right">Nilai Kontrak</th>
+                                        <th class="py-3.5 px-6 text-center">Simulasi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="projectsTableBody" class="divide-y divide-slate-200/70 dark:divide-slate-800/60 text-sm">
+                                    <!-- Diisi secara dinamis via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 2: MANAJEMEN PROYEK (KANBAN BOARD) ==================== -->
+                <section id="tab-projects" class="tab-content hidden space-y-6">
+                    <div class="bubble-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 p-5 rounded-3xl shadow-sm dark:shadow-none">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Papan Sprint Pengembangan (Kanban)</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Pindahkan status proyek antar kolom: Backlog, In Progress, Review, hingga Done</p>
+                        </div>
+                        <button onclick="openNewProjectModal()" class="bubble-btn bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2.5 rounded-2xl self-start sm:self-auto inline-flex items-center gap-1.5 shadow-md shadow-indigo-600/25">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Task Proyek
+                        </button>
+                    </div>
+
+                    <!-- Kanban Columns -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5" id="kanbanBoard">
+                        <!-- Diisi secara dinamis oleh JS -->
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 3: KALKULATOR ESTIMASI PENAWARAN ==================== -->
+                <section id="tab-estimator" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Form Konfigurasi -->
+                        <div class="lg:col-span-2 bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 space-y-6 shadow-sm dark:shadow-none">
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-xs font-bold">Interactive Quote Builder</span>
+                                <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mt-2">Kalkulator Estimasi Biaya Pembuatan Aplikasi & Web</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pilih platform utama (Android/iOS/Flutter/Web) dan modul fitur untuk menghitung biaya serta durasi pengerjaan tim.</p>
+                            </div>
+
+                            <!-- Step 1: Pilih Platform -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-3">1. Pilih Platform Utama</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="platform" value="web_company" data-price="7500000" data-days="14" class="peer sr-only" checked onchange="calculateEstimate()">
+                                        <div class="bubble-card p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-850 border border-slate-200 dark:border-slate-700/70 peer-checked:border-indigo-500 peer-checked:bg-indigo-500/10 h-full">
+                                            <i data-lucide="globe" class="w-5 h-5 text-cyan-500 mb-2"></i>
+                                            <p class="font-bold text-sm text-slate-900 dark:text-white">Website Modern</p>
+                                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Next.js / React Web</p>
+                                            <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-bold mt-2">Rp 7,5 Jt</p>
+                                        </div>
+                                    </label>
+
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="platform" value="android_app" data-price="16000000" data-days="28" class="peer sr-only" onchange="calculateEstimate()">
+                                        <div class="bubble-card p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-850 border border-slate-200 dark:border-slate-700/70 peer-checked:border-indigo-500 peer-checked:bg-indigo-500/10 h-full">
+                                            <i data-lucide="smartphone" class="w-5 h-5 text-emerald-500 mb-2"></i>
+                                            <p class="font-bold text-sm text-slate-900 dark:text-white">Android Native</p>
+                                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Kotlin / Jetpack</p>
+                                            <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-bold mt-2">Rp 16 Jt</p>
+                                        </div>
+                                    </label>
+
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="platform" value="ios_app" data-price="19000000" data-days="30" class="peer sr-only" onchange="calculateEstimate()">
+                                        <div class="bubble-card p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-850 border border-slate-200 dark:border-slate-700/70 peer-checked:border-indigo-500 peer-checked:bg-indigo-500/10 h-full">
+                                            <i data-lucide="tablet-smartphone" class="w-5 h-5 text-purple-500 mb-2"></i>
+                                            <p class="font-bold text-sm text-slate-900 dark:text-white">iOS Native App</p>
+                                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Swift / SwiftUI</p>
+                                            <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-bold mt-2">Rp 19 Jt</p>
+                                        </div>
+                                    </label>
+
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="platform" value="flutter_app" data-price="25000000" data-days="40" class="peer sr-only" onchange="calculateEstimate()">
+                                        <div class="bubble-card p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-850 border border-slate-200 dark:border-slate-700/70 peer-checked:border-indigo-500 peer-checked:bg-indigo-500/10 h-full">
+                                            <i data-lucide="layers" class="w-5 h-5 text-indigo-500 mb-2"></i>
+                                            <p class="font-bold text-sm text-slate-900 dark:text-white">Flutter Hybrid</p>
+                                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Android + iOS Sekaligus</p>
+                                            <p class="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-bold mt-2">Rp 25 Jt</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Modul & Fitur Tambahan -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-3">2. Pilih Modul & Fitur Tambahan</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="bubble-card flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 cursor-pointer">
+                                        <div class="flex items-center gap-3">
+                                            <input type="checkbox" value="Payment Gateway (Midtrans/Xendit)" data-price="3500000" data-days="4" class="addon-checkbox w-4 h-4 rounded text-indigo-600 focus:ring-0" onchange="calculateEstimate()">
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-900 dark:text-white">Payment Gateway</p>
+                                                <p class="text-[11px] text-slate-500 dark:text-slate-400">QRIS, VA Bank, E-Wallet otomatis</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-mono text-slate-600 dark:text-slate-300">+Rp 3,5 Jt</span>
+                                    </label>
+
+                                    <label class="bubble-card flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 cursor-pointer">
+                                        <div class="flex items-center gap-3">
+                                            <input type="checkbox" value="Sistem Autentikasi & OAuth (SSO/OTP)" data-price="2500000" data-days="3" class="addon-checkbox w-4 h-4 rounded text-indigo-600 focus:ring-0" checked onchange="calculateEstimate()">
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-900 dark:text-white">Autentikasi & Role User</p>
+                                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Login Google, OTP WA & Multi-Role</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-mono text-slate-600 dark:text-slate-300">+Rp 2,5 Jt</span>
+                                    </label>
+
+                                    <label class="bubble-card flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 cursor-pointer">
+                                        <div class="flex items-center gap-3">
+                                            <input type="checkbox" value="Web Admin Panel & Analytics" data-price="4500000" data-days="7" class="addon-checkbox w-4 h-4 rounded text-indigo-600 focus:ring-0" checked onchange="calculateEstimate()">
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-900 dark:text-white">Admin Panel Dashboard</p>
+                                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Kelola data, grafik & laporan PDF</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-mono text-slate-600 dark:text-slate-300">+Rp 4,5 Jt</span>
+                                    </label>
+
+                                    <label class="bubble-card flex items-center justify-between p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 cursor-pointer">
+                                        <div class="flex items-center gap-3">
+                                            <input type="checkbox" value="REST API & Integrasi Pihak Ketiga" data-price="4000000" data-days="5" class="addon-checkbox w-4 h-4 rounded text-indigo-600 focus:ring-0" onchange="calculateEstimate()">
+                                            <div>
+                                                <p class="text-xs font-bold text-slate-900 dark:text-white">REST API & Cloud Server</p>
+                                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Backend skalabel + Dokumentasi API</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-mono text-slate-600 dark:text-slate-300">+Rp 4,0 Jt</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Tingkat Desain UI/UX -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">3. Tingkat Kustomisasi UI/UX Design</label>
+                                <select id="designLevel" onchange="calculateEstimate()" class="w-full bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700/70 rounded-2xl px-4 py-3 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500">
+                                    <option value="1" data-days="0">Standar Modern UI (Clean Component Library — 1.0x)</option>
+                                    <option value="1.25" data-days="5">Custom Brand Identity + Figma Interactive Prototype (1.25x)</option>
+                                    <option value="1.5" data-days="10">Enterprise Design System + Micro-Animations (1.5x)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Ringkasan Hasil Estimasi -->
+                        <div class="bubble-card bg-white/95 dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-indigo-500/30 rounded-3xl p-6 flex flex-col justify-between shadow-lg dark:shadow-indigo-950/20">
+                            <div>
+                                <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Ringkasan Penawaran</span>
+                                    <i data-lucide="file-check-2" class="w-4 h-4 text-indigo-500"></i>
+                                </div>
+
+                                <div class="my-6">
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Estimasi Total Investasi</p>
+                                    <h3 id="estTotalPrice" class="text-3xl font-extrabold text-slate-900 dark:text-white font-mono mt-1">Rp 14.500.000</h3>
+                                    <div class="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-cyan-500"></i>
+                                        <span>Estimasi Pengerjaan: <strong id="estTotalDays" class="text-slate-900 dark:text-white">24 Hari Kerja</strong></span>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2.5">
+                                    <p class="text-xs font-bold text-slate-700 dark:text-slate-300">Rincian Item Terpilih:</p>
+                                    <ul id="estBreakdownList" class="space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                                        <!-- Diisi otomatis oleh JS -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="pt-6 mt-6 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                                <button onclick="copyQuoteToClipboard()" class="bubble-btn w-full py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/25">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                    <span>Salin Draft Penawaran</span>
+                                </button>
+                                <button onclick="convertEstimateToProject()" class="bubble-btn w-full py-2.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-850 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2">
+                                    <i data-lucide="folder-plus" class="w-4 h-4 text-emerald-500"></i>
+                                    <span>Jadikan Proyek Baru</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 4: ANGGOTA KELOMPOK PENGEMBANG ==================== -->
+                <section id="tab-team" class="tab-content hidden space-y-6">
+                    <!-- Header Bagian Kelompok Pengembang (Bersih & Terkunci Permanen) -->
+                    <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-6 shadow-sm dark:shadow-none">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-2.5 max-w-3xl">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-xs font-bold">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                    <span>TIM INTI 3 ANGGOTA KELOMPOK (TERKUNCI)</span>
+                                </div>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Struktur Kelompok Pengembang DiframaDev</h2>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Proyek dasbor layanan pengembangan aplikasi Mobile & Website ini dikembangkan secara kolaboratif oleh <strong>3 anggota kelompok resmi</strong>. Identitas nama, NIM, dan pembagian peran berikut bersifat tetap (read-only).
+                                </p>
+                            </div>
+                            <div class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                                <span>Profil Anggota Terverifikasi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Metodologi Kolaborasi -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-3xl p-4 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="git-branch" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-900 dark:text-white">Git Workflow & Code Review</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Kolaborasi repositori terpusat dengan branching fitur</p>
+                            </div>
+                        </div>
+
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-3xl p-4 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="figma" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-900 dark:text-white">Design System Organik</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Tailwind CSS, Lucide Icons & Interaksi Gelembung</p>
+                            </div>
+                        </div>
+
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-3xl p-4 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="cpu" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-900 dark:text-white">Fullstack Mobile & Web</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Flutter, React/Next.js, Node.js & REST API</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grid Kartu 3 Anggota Kelompok (Read-Only / Permanen) -->
+                    <div id="teamMembersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Diisi otomatis oleh JavaScript -->
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 5: KLIEN & PROSPEK ==================== -->
+                <section id="tab-clients" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 p-5 rounded-3xl shadow-sm dark:shadow-none">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-extrabold">BJ</div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Bakpia Tugu & Oleh-Oleh Jogja</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Ngampilan, Yogyakarta • UMKM Kuliner</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">Klien proyek Aplikasi Pemesanan Oleh-Oleh Android/iOS & Sistem Kasir Outlet.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+                                <span class="text-emerald-600 dark:text-emerald-400 font-bold">Total Kontrak: Rp 24.500.000</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">Aktif</span>
+                            </div>
+                        </div>
+
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 p-5 rounded-3xl shadow-sm dark:shadow-none">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-extrabold">BM</div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">CV Batik Sekar Mataram</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Kotagede, Yogyakarta • UKM Kriya & Fashion</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">Website Katalog E-Commerce Batik Tulis & Manajemen Stok Gudang Pengrajin.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+                                <span class="text-emerald-600 dark:text-emerald-400 font-bold">Total Kontrak: Rp 16.000.000</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">Aktif</span>
+                            </div>
+                        </div>
+
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 p-5 rounded-3xl shadow-sm dark:shadow-none">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center font-extrabold">KM</div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Kopi Merapi & Roastery Sleman</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Pakem, Sleman DIY • Kedai & Roastery</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">Prospek pembuatan Aplikasi Membership Pelanggan & Website Pemesanan Biji Kopi.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+                                <span class="text-amber-600 dark:text-amber-400 font-bold">Est. Nilai: Rp 14.500.000</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-semibold">Negosiasi</span>
+                            </div>
+                        </div>
+
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 p-5 rounded-3xl shadow-sm dark:shadow-none">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center font-extrabold">JT</div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Jogja Wisata Transport & Tour</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Prawirotaman, Yogyakarta • Jasa Pariwisata</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">Website Reservasi Paket Wisata Jogja & Aplikasi Jadwal Driver Harian.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+                                <span class="text-emerald-600 dark:text-emerald-400 font-bold">Total Kontrak: Rp 19.500.000</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">Aktif</span>
+                            </div>
+                        </div>
+
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 p-5 rounded-3xl shadow-sm dark:shadow-none">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-extrabold">KP</div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Klinik Pratama Sehat Bantul</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Sewon, Bantul DIY • Layanan Kesehatan</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">Aplikasi Antrean Pasien Online (Flutter) & Sistem Rekam Medis Rawat Jalan.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+                                <span class="text-emerald-600 dark:text-emerald-400 font-bold">Total Kontrak: Rp 27.000.000</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">Aktif</span>
+                            </div>
+                        </div>
+
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 p-5 rounded-3xl shadow-sm dark:shadow-none">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center font-extrabold">KS</div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Omah Kost Eksklusif Seturan</h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Depok, Sleman DIY • Properti & Hunian</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mb-4">Prospek Portal Booking Kamar Mahasiswa & Aplikasi Tagihan Listrik/Sewa Bulanan.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+                                <span class="text-amber-600 dark:text-amber-400 font-bold">Est. Nilai: Rp 13.000.000</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-semibold">Proposal</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 6: KATALOG LAYANAN ==================== -->
+                <section id="tab-catalog" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Paket 1 -->
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 flex flex-col justify-between shadow-sm dark:shadow-none">
+                            <div>
+                                <span class="px-3.5 py-1 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 text-xs font-bold">Web Development</span>
+                                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-3">Website Company Profile & SEO</h3>
+                                <p class="text-2xl font-extrabold text-slate-900 dark:text-white font-mono mt-2">Rp 7.500.000</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cocok untuk perusahaan, agensi, & profil bisnis profesional.</p>
+                                <ul class="mt-5 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Desain Responsif Mobile & Desktop</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> CMS Mudah Update Konten / Blog</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Optimasi Kecepatan & Google SEO</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Gratis Domain .com/.id & SSL 1 Tahun</li>
+                                </ul>
+                            </div>
+                            <button onclick="switchTab('estimator')" class="bubble-btn mt-6 w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold">Hitung Kustomisasi</button>
+                        </div>
+
+                        <!-- Paket 2 -->
+                        <div class="bubble-card bg-white/95 dark:bg-slate-900/90 backdrop-blur-md border-2 border-indigo-500 rounded-3xl p-6 flex flex-col justify-between relative shadow-xl shadow-indigo-500/10">
+                            <span class="absolute -top-3 right-6 px-3.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-md">Paling Laris</span>
+                            <div>
+                                <span class="px-3.5 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-xs font-bold">Mobile App (Android & iOS)</span>
+                                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-3">Aplikasi Mobile Flutter + Backend</h3>
+                                <p class="text-2xl font-extrabold text-slate-900 dark:text-white font-mono mt-2">Rp 25.000.000</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Satu codebase untuk rilis di Google Play Store & Apple App Store.</p>
+                                <ul class="mt-5 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Aplikasi Android & iOS Performa Tinggi</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> REST API Backend & Database Cloud</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Web Admin Dashboard Pengelola</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Bantuan Upload ke Play Store & App Store</li>
+                                </ul>
+                            </div>
+                            <button onclick="switchTab('estimator')" class="bubble-btn mt-6 w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-600/20">Hitung Kustomisasi</button>
+                        </div>
+
+                        <!-- Paket 3 -->
+                        <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 flex flex-col justify-between shadow-sm dark:shadow-none">
+                            <div>
+                                <span class="px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">Custom Web System</span>
+                                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-3">Sistem Informasi / ERP / SaaS</h3>
+                                <p class="text-2xl font-extrabold text-slate-900 dark:text-white font-mono mt-2">Rp 18.000.000</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Otomatisasi operasional bisnis, POS, kasir, atau marketplace.</p>
+                                <ul class="mt-5 space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Multi-Role Hak Akses (Admin, Staf, Owner)</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Integrasi Payment Gateway & Laporan PDF</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Arsitektur Aman & Scalable</li>
+                                    <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Garansi Maintenance & Bug Fix 3 Bulan</li>
+                                </ul>
+                            </div>
+                            <button onclick="switchTab('estimator')" class="bubble-btn mt-6 w-full py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold">Hitung Kustomisasi</button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- Footer Identitas Kelompok Pengembang -->
+            <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md px-4 sm:px-8 py-4 mt-8">
+                <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></span>
+                        <span>© 2026 <strong class="text-slate-800 dark:text-slate-200">DiframaDev</strong> — Dasbor Jasa Pengembangan Aplikasi Mobile & Website.</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center gap-1.5 font-semibold text-indigo-600 dark:text-indigo-400">
+                            <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                            <span>Dikembangkan oleh Kelompok (3 Anggota)</span>
+                        </span>
+                        <span>•</span>
+                        <button onclick="switchTab('team')" class="hover:text-indigo-500 underline font-semibold">Profil Tim</button>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- ==================== MACBOOK / MACOS FLOATING DOCK NAVIGATION (GELOMBANG GELEMBUNG SENTUH & KURSOR) ==================== -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[95vw]">
+        <div id="macDock" class="mac-dock-container flex items-end gap-2 sm:gap-3 px-3.5 sm:px-4 py-2.5 rounded-3xl bg-white/75 dark:bg-slate-900/75 border border-white/60 dark:border-slate-700/70">
+            
+            <!-- Dock 1: Ringkasan -->
+            <button onclick="triggerDockAction(this, 'overview')" data-dock-tab="overview" class="mac-dock-item group relative flex flex-col items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white shadow-lg shadow-indigo-500/30 focus:outline-none">
+                <span class="dock-tooltip absolute -top-9 px-2.5 py-1 rounded-xl bg-slate-900/95 text-white text-[10px] font-bold whitespace-nowrap shadow-md border border-slate-700">Ringkasan</span>
+                <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                <span class="dock-dot w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-cyan-400 absolute -bottom-1.5 transition-opacity opacity-100"></span>
+            </button>
+
+            <!-- Dock 2: Kanban Sprint -->
+            <button onclick="triggerDockAction(this, 'projects')" data-dock-tab="projects" class="mac-dock-item group relative flex flex-col items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-cyan-500 to-teal-500 text-white shadow-lg shadow-cyan-500/30 focus:outline-none">
+                <span class="dock-tooltip absolute -top-9 px-2.5 py-1 rounded-xl bg-slate-900/95 text-white text-[10px] font-bold whitespace-nowrap shadow-md border border-slate-700">Sprint Kanban</span>
+                <i data-lucide="kanban" class="w-5 h-5"></i>
+                <span class="dock-dot w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-cyan-400 absolute -bottom-1.5 transition-opacity opacity-0"></span>
+            </button>
+
+            <!-- Dock 3: Kalkulator Penawaran -->
+            <button onclick="triggerDockAction(this, 'estimator')" data-dock-tab="estimator" class="mac-dock-item group relative flex flex-col items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-lg shadow-emerald-500/30 focus:outline-none">
+                <span class="dock-tooltip absolute -top-9 px-2.5 py-1 rounded-xl bg-slate-900/95 text-white text-[10px] font-bold whitespace-nowrap shadow-md border border-slate-700">Kalkulator</span>
+                <i data-lucide="calculator" class="w-5 h-5"></i>
+                <span class="dock-dot w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-cyan-400 absolute -bottom-1.5 transition-opacity opacity-0"></span>
+            </button>
+
+            <!-- Dock 4: Anggota Kelompok (3 Orang) -->
+            <button onclick="triggerDockAction(this, 'team')" data-dock-tab="team" class="mac-dock-item group relative flex flex-col items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-600 text-white shadow-lg shadow-purple-500/30 focus:outline-none">
+                <span class="dock-tooltip absolute -top-9 px-2.5 py-1 rounded-xl bg-slate-900/95 text-white text-[10px] font-bold whitespace-nowrap shadow-md border border-slate-700">3 Anggota Tim</span>
+                <i data-lucide="users" class="w-5 h-5"></i>
+                <span class="dock-dot w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-cyan-400 absolute -bottom-1.5 transition-opacity opacity-0"></span>
+            </button>
+
+            <!-- Divider Dock -->
+            <div class="w-px h-8 bg-slate-300/80 dark:bg-slate-700/80 mx-0.5 self-center"></div>
+
+            <!-- Dock 5: Katalog Layanan -->
+            <button onclick="triggerDockAction(this, 'catalog')" data-dock-tab="catalog" class="mac-dock-item group relative flex flex-col items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-lg shadow-amber-500/30 focus:outline-none">
+                <span class="dock-tooltip absolute -top-9 px-2.5 py-1 rounded-xl bg-slate-900/95 text-white text-[10px] font-bold whitespace-nowrap shadow-md border border-slate-700">Katalog Paket</span>
+                <i data-lucide="layers" class="w-5 h-5"></i>
+                <span class="dock-dot w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-cyan-400 absolute -bottom-1.5 transition-opacity opacity-0"></span>
+            </button>
+
+            <!-- Dock 6: Proyek Baru Quick Action -->
+            <button onclick="triggerDockModal(this)" class="mac-dock-item group relative flex flex-col items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-lg focus:outline-none">
+                <span class="dock-tooltip absolute -top-9 px-2.5 py-1 rounded-xl bg-slate-900/95 text-white text-[10px] font-bold whitespace-nowrap shadow-md border border-slate-700">+ Proyek Baru</span>
+                <i data-lucide="plus" class="w-5 h-5"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- ==================== MODAL TAMBAH PROYEK BARU ==================== -->
+    <div id="newProjectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg p-6 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">Tambah Proyek Pengembangan Baru</h3>
+                <button onclick="closeNewProjectModal()" class="bubble-btn text-slate-400 hover:text-slate-700 dark:hover:text-white p-1.5 rounded-xl">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="newProjectForm" onsubmit="submitNewProject(event)" class="mt-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nama Proyek Aplikasi / Website</label>
+                    <input type="text" id="projName" required placeholder="Contoh: Aplikasi E-Commerce Fashion" class="w-full bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nama Klien / Perusahaan</label>
+                        <input type="text" id="projClient" required placeholder="Contoh: PT Maju Jaya" class="w-full bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Kategori Platform</label>
+                        <select id="projCategory" class="w-full bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500">
+                            <option value="Mobile App">Mobile App (Android/iOS)</option>
+                            <option value="Website">Website / Web App</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tech Stack Utama</label>
+                        <input type="text" id="projStack" required placeholder="Contoh: Flutter + Firebase" class="w-full bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Nilai Kontrak (Rp)</label>
+                        <input type="number" id="projValue" required min="1000000" step="500000" value="15000000" class="w-full bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Tahap Sprint Awal</label>
+                        <select id="projStatus" class="w-full bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500">
+                            <option value="Backlog">Backlog</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Review">Review</option>
+                            <option value="Done">Done</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Target Deadline</label>
+                        <input type="date" id="projDeadline" required value="2026-12-28" class="w-full bg-slate-50 dark:bg-slate-850 border border-slate-300 dark:border-slate-700 rounded-2xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" onclick="closeNewProjectModal()" class="bubble-btn px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300">Batal</button>
+                    <button type="submit" class="bubble-btn px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white shadow-lg shadow-indigo-600/25">Simpan Proyek</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-24 right-4 sm:right-8 z-50 transform -translate-y-12 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900/95 backdrop-blur-xl border border-indigo-500/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+            <div class="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </div>
+            <p id="toastMessage" class="text-xs font-semibold text-slate-100">Aksi berhasil dilakukan!</p>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & INTERAKSI GELEMBUNG / MACBOOK DOCK ==================== -->
+    <script>
+        // Data Permanen 3 Anggota Kelompok Inti (Terkunci / Read-Only)
+        const teamMembers = Object.freeze([
+            Object.freeze({
+                id: 101,
+                name: "Lukas D C.H Malindir",
+                nim: "2025018019",
+                role: "Designer",
+                task: "UI/UX & Visual Product Designer — merancang wireframe, design system gelembung organik, dan prototipe interaktif aplikasi mobile & website.",
+                skills: ["Figma", "UI/UX Design", "Design System", "Prototyping"],
+                badgeColor: "indigo"
+            }),
+            Object.freeze({
+                id: 102,
+                name: "Frumensius Saputra Arjon",
+                nim: "2025018026",
+                role: "Admin & Developer",
+                task: "Project Admin, Full-Stack & Mobile App Developer — mengelola operasional proyek, arsitektur aplikasi mobile/web, dan integrasi API.",
+                skills: ["Project Admin", "Flutter", "Next.js", "Full-Stack Dev"],
+                badgeColor: "cyan"
+            }),
+            Object.freeze({
+                id: 103,
+                name: "Maruf Nurqori",
+                nim: "2025018032",
+                role: "Mobile App & Backend Engineer",
+                task: "Pengembangan modul layanan aplikasi Android & iOS (Flutter), arsitektur REST API, integrasi Payment Gateway, dan pengujian QA.",
+                skills: ["Flutter", "Kotlin", "Node.js", "REST API"],
+                badgeColor: "purple"
+            })
+        ]);
+
+        // Data Awal Proyek (Klien UMKM & Perusahaan Menengah Yogyakarta)
+        let projects = [
+            {
+                id: 1,
+                name: "Aplikasi Pemesanan & Kasir Outlet",
+                client: "Bakpia Tugu & Oleh-Oleh Jogja",
+                category: "Mobile App",
+                stack: "Flutter + Node.js + QRIS",
+                progress: 70,
+                status: "In Progress",
+                deadline: "18 Des 2026",
+                value: 24500000
+            },
+            {
+                id: 2,
+                name: "Aplikasi Antrean & Rekam Medis",
+                client: "Klinik Pratama Sehat Bantul",
+                category: "Mobile App",
+                stack: "Flutter + Laravel API",
+                progress: 85,
+                status: "Review",
+                deadline: "10 Des 2026",
+                value: 27000000
+            },
+            {
+                id: 3,
+                name: "Web E-Commerce Batik & Stok Pengrajin",
+                client: "CV Batik Sekar Mataram",
+                category: "Website",
+                stack: "Next.js + Tailwind + Prisma",
+                progress: 100,
+                status: "Done",
+                deadline: "01 Des 2026",
+                value: 16000000
+            },
+            {
+                id: 4,
+                name: "Web Reservasi Wisata & Jadwal Driver",
+                client: "Jogja Wisata Transport & Tour",
+                category: "Website",
+                stack: "React + FastAPI + PostgreSQL",
+                progress: 45,
+                status: "In Progress",
+                deadline: "24 Des 2026",
+                value: 19500000
+            },
+            {
+                id: 5,
+                name: "Aplikasi Loyalty & Order Biji Kopi",
+                client: "Kopi Merapi & Roastery Sleman",
+                category: "Mobile App",
+                stack: "Flutter + Firebase",
+                progress: 15,
+                status: "Backlog",
+                deadline: "12 Jan 2027",
+                value: 14500000
+            },
+            {
+                id: 6,
+                name: "Portal Booking Kamar & Tagihan Kost",
+                client: "Omah Kost Eksklusif Seturan",
+                category: "Website",
+                stack: "Next.js + Midtrans API",
+                progress: 60,
+                status: "In Progress",
+                deadline: "15 Des 2026",
+                value: 13000000
+            }
+        ];
+
+        let currentFilter = 'Semua';
+        let searchQuery = '';
+
+        // ==================== SISTEM EFEK GELEMBUNG SENTUH & KURSOR ====================
+        function spawnBubbleRipple(x, y, size = 64) {
+            const ripple = document.createElement('div');
+            ripple.className = 'touch-ripple-bubble';
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.style.width = `${size}px`;
+            ripple.style.height = `${size}px`;
+            document.body.appendChild(ripple);
+
+            // Munculkan 3 gelembung mikro di sekitar titik sentuh/klik
+            for (let i = 0; i < 3; i++) {
+                const micro = document.createElement('div');
+                micro.className = 'micro-spark-bubble';
+                const microSize = Math.floor(Math.random() * 10) + 7;
+                const dx = (Math.random() - 0.5) * 60;
+                micro.style.width = `${microSize}px`;
+                micro.style.height = `${microSize}px`;
+                micro.style.left = `${x + (Math.random() - 0.5) * 24}px`;
+                micro.style.top = `${y + (Math.random() - 0.5) * 24}px`;
+                micro.style.setProperty('--dx', `${dx}px`);
+                document.body.appendChild(micro);
+                setTimeout(() => micro.remove(), 850);
+            }
+
+            setTimeout(() => ripple.remove(), 750);
+        }
+
+        // Listener global untuk sentuhan jari di HP (touchstart) maupun klik mouse (pointerdown)
+        document.addEventListener('pointerdown', (e) => {
+            spawnBubbleRipple(e.clientX, e.clientY, e.pointerType === 'touch' ? 78 : 58);
+        }, { passive: true });
+
+        // Gelembung mikro halus saat jari digeser di layar HP (touchmove)
+        let lastSparkTime = 0;
+        document.addEventListener('touchmove', (e) => {
+            const now = Date.now();
+            if (now - lastSparkTime < 75) return;
+            lastSparkTime = now;
+            const touch = e.touches[0];
+            if (!touch) return;
+
+            const micro = document.createElement('div');
+            micro.className = 'micro-spark-bubble';
+            const size = Math.floor(Math.random() * 9) + 6;
+            micro.style.width = `${size}px`;
+            micro.style.height = `${size}px`;
+            micro.style.left = `${touch.clientX}px`;
+            micro.style.top = `${touch.clientY}px`;
+            micro.style.setProperty('--dx', `${(Math.random() - 0.5) * 35}px`);
+            document.body.appendChild(micro);
+            setTimeout(() => micro.remove(), 850);
+        }, { passive: true });
+
+        // ==================== MACBOOK DOCK WAVE MAGNIFICATION (KURSOR & SENTUHAN HP) ====================
+        function initMacBookDock() {
+            const dock = document.getElementById('macDock');
+            if (!dock) return;
+            const items = Array.from(dock.querySelectorAll('.mac-dock-item'));
+
+            function applyDockWave(clientX) {
+                items.forEach(item => {
+                    const rect = item.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const distance = Math.abs(clientX - centerX);
+                    const maxRange = 135;
+
+                    if (distance < maxRange) {
+                        const ratio = 1 - distance / maxRange;
+                        const smoothCurve = Math.sin((ratio * Math.PI) / 2);
+                        const scale = 1 + smoothCurve * 0.42; // Membesar hingga 1.42x ala macOS Dock
+                        const translateY = -smoothCurve * 12;
+                        item.style.transform = `translateY(${translateY}px) scale(${scale})`;
+                        if (ratio > 0.65) {
+                            item.classList.add('is-magnified');
+                        } else {
+                            item.classList.remove('is-magnified');
+                        }
+                    } else {
+                        item.style.transform = 'translateY(0px) scale(1)';
+                        item.classList.remove('is-magnified');
+                    }
+                });
+            }
+
+            function resetDockWave() {
+                items.forEach(item => {
+                    item.style.transform = 'translateY(0px) scale(1)';
+                    item.classList.remove('is-magnified');
+                });
+            }
+
+            // Interaksi Kursor Laptop / Desktop
+            dock.addEventListener('mousemove', (e) => {
+                applyDockWave(e.clientX);
+            });
+            dock.addEventListener('mouseleave', resetDockWave);
+
+            // Interaksi Sentuhan & Geseran Jari dari HP
+            dock.addEventListener('touchstart', (e) => {
+                if (e.touches[0]) applyDockWave(e.touches[0].clientX);
+            }, { passive: true });
+
+            dock.addEventListener('touchmove', (e) => {
+                if (e.touches[0]) applyDockWave(e.touches[0].clientX);
+            }, { passive: true });
+
+            dock.addEventListener('touchend', () => {
+                setTimeout(resetDockWave, 260);
+            }, { passive: true });
+        }
+
+        function triggerDockAction(btnEl, tabId) {
+            btnEl.classList.remove('jelly-active');
+            void btnEl.offsetWidth; // Trigger reflow agar animasi jelly berulang mulus
+            btnEl.classList.add('jelly-active');
+            switchTab(tabId);
+        }
+
+        function triggerDockModal(btnEl) {
+            btnEl.classList.remove('jelly-active');
+            void btnEl.offsetWidth;
+            btnEl.classList.add('jelly-active');
+            openNewProjectModal();
+        }
+
+        // Format Rupiah
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+
+        // Ambil Inisial Nama
+        function getInitials(name) {
+            return name
+                .split(' ')
+                .slice(0, 2)
+                .map(n => n[0])
+                .join('')
+                .toUpperCase();
+        }
+
+        // Render 3 Anggota Kelompok Inti (Permanen & Terkunci - Tanpa Tombol Edit/Tambah)
+        function renderTeamMembers() {
+            const grid = document.getElementById('teamMembersGrid');
+            const avatarContainer = document.getElementById('sidebarAvatars');
+            grid.innerHTML = '';
+            avatarContainer.innerHTML = '';
+
+            const gradients = {
+                indigo: 'from-indigo-500 to-blue-600',
+                cyan: 'from-cyan-500 to-teal-600',
+                purple: 'from-purple-500 to-pink-600'
+            };
+
+            teamMembers.forEach((member, idx) => {
+                const grad = gradients[member.badgeColor] || gradients.indigo;
+                const initials = getInitials(member.name);
+
+                // Avatar mini di sidebar
+                avatarContainer.innerHTML += `
+                    <div title="${member.name} (${member.nim}) — ${member.role}" class="w-8 h-8 rounded-full bg-gradient-to-br ${grad} ring-2 ring-white dark:ring-slate-900 flex items-center justify-center text-[10px] font-bold text-white shadow-sm">
+                        ${initials}
+                    </div>
+                `;
+
+                const skillsHtml = member.skills.map(skill => `
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-slate-100/90 dark:bg-slate-850 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/70">
+                        ${skill.trim()}
+                    </span>
+                `).join('');
+
+                grid.innerHTML += `
+                    <div class="bubble-card bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 hover:border-indigo-500/45 rounded-3xl p-6 flex flex-col justify-between shadow-sm dark:shadow-none">
+                        <div>
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${grad} flex items-center justify-center font-extrabold text-base text-white shadow-lg shrink-0">
+                                        ${initials}
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Anggota 0${idx + 1}</span>
+                                        <h3 class="font-extrabold text-slate-900 dark:text-white text-base leading-snug">${member.name}</h3>
+                                        <p class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">NIM: ${member.nim}</p>
+                                    </div>
+                                </div>
+                                <span title="Anggota Resmi Terverifikasi (Terkunci)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px] font-bold shrink-0">
+                                    <i data-lucide="lock" class="w-3 h-3"></i> Resmi
+                                </span>
+                            </div>
+
+                            <div class="mt-4">
+                                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
+                                    ${member.role}
+                                </span>
+                            </div>
+
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-3.5 leading-relaxed">
+                                ${member.task}
+                            </p>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap gap-1.5">
+                            ${skillsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+
+            lucide.createIcons();
+        }
+
+        // Render Tabel Proyek
+        function renderProjectsTable() {
+            const tbody = document.getElementById('projectsTableBody');
+            tbody.innerHTML = '';
+
+            const filtered = projects.filter(p => {
+                const matchCategory = currentFilter === 'Semua' || p.category === currentFilter;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                    p.client.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    p.stack.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-10 text-center text-slate-400 text-xs">
+                            Tidak ada proyek yang sesuai dengan filter atau pencarian.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filtered.forEach(project => {
+                const isMobile = project.category === 'Mobile App';
+                const catBadge = isMobile
+                    ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"><i data-lucide="smartphone" class="w-3 h-3"></i> Mobile App</span>`
+                    : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20"><i data-lucide="globe" class="w-3 h-3"></i> Website</span>`;
+
+                let statusBadge = '';
+                if (project.status === 'Done') {
+                    statusBadge = `<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Done</span>`;
+                } else if (project.status === 'Review') {
+                    statusBadge = `<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-500/15 text-purple-600 dark:text-purple-400">Review</span>`;
+                } else if (project.status === 'Backlog') {
+                    statusBadge = `<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">Backlog</span>`;
+                } else {
+                    statusBadge = `<span class="px-3 py-1 rounded-full text-[11px] font-bold bg-blue-500/15 text-blue-600 dark:text-blue-400">In Progress</span>`;
+                }
+
+                const progressColor = project.progress === 100 ? 'bg-emerald-500' : 'bg-gradient-to-r from-indigo-500 to-cyan-400';
+
+                const row = `
+                    <tr class="hover:bg-slate-50/90 dark:hover:bg-slate-850/60 transition-colors">
+                        <td class="py-4 px-6">
+                            <p class="font-bold text-slate-900 dark:text-white text-sm">${project.name}</p>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${project.client}</p>
+                        </td>
+                        <td class="py-4 px-4">
+                            ${catBadge}
+                            <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1.5">${project.stack}</p>
+                        </td>
+                        <td class="py-4 px-4 w-44">
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="text-slate-500 dark:text-slate-400">Progres</span>
+                                <span class="font-mono font-bold text-slate-900 dark:text-white">${project.progress}%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden p-0.5">
+                                <div class="h-full ${progressColor} rounded-full transition-all duration-500" style="width: ${project.progress}%"></div>
+                            </div>
+                        </td>
+                        <td class="py-4 px-4">${statusBadge}</td>
+                        <td class="py-4 px-4 text-xs text-slate-600 dark:text-slate-300 font-mono">${project.deadline}</td>
+                        <td class="py-4 px-4 text-right font-mono text-xs font-bold text-slate-900 dark:text-white">${formatRupiah(project.value)}</td>
+                        <td class="py-4 px-6 text-center">
+                            <button onclick="boostProgress(${project.id})" title="Simulasi Progres +15%" class="bubble-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 text-slate-700 dark:text-slate-300 hover:text-white text-xs font-bold shadow-sm">
+                                <i data-lucide="fast-forward" class="w-3 h-3"></i> +15%
+                            </button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+
+            updateDashboardStats();
+            renderKanbanBoard();
+            lucide.createIcons();
+        }
+
+        // Update Statistik KPI & Sidebar
+        function updateDashboardStats() {
+            const totalProjects = projects.length;
+            const mobileCount = projects.filter(p => p.category === 'Mobile App').length;
+            const webCount = projects.filter(p => p.category === 'Website').length;
+            const totalValue = projects.reduce((sum, p) => sum + p.value, 0);
+
+            document.getElementById('sidebarProjectCount').textContent = totalProjects;
+            document.getElementById('kpiActiveProjects').textContent = `${totalProjects} Proyek`;
+            document.getElementById('kpiProjectBreakdown').textContent = `${mobileCount} Mobile App • ${webCount} Website`;
+            document.getElementById('kpiRevenue').textContent = formatRupiah(totalValue);
+        }
+
+        // Render Kanban Board
+        function renderKanbanBoard() {
+            const board = document.getElementById('kanbanBoard');
+            const stages = [
+                { title: 'Backlog', icon: 'circle-dashed', badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', next: 'In Progress' },
+                { title: 'In Progress', icon: 'code-2', badge: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400', next: 'Review' },
+                { title: 'Review', icon: 'eye', badge: 'bg-purple-500/15 text-purple-600 dark:text-purple-400', next: 'Done' },
+                { title: 'Done', icon: 'check-circle-2', badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', next: null }
+            ];
+
+            board.innerHTML = '';
+
+            stages.forEach(stage => {
+                const items = projects.filter(p => p.status === stage.title);
+                let cardsHtml = items.map(item => `
+                    <div class="bubble-card bg-slate-50/90 dark:bg-slate-850/95 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 p-4 rounded-2xl space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${item.category === 'Mobile App' ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400' : 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-400'}">${item.category}</span>
+                            <span class="text-[11px] font-mono font-bold text-slate-600 dark:text-slate-400">${item.progress}%</span>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${item.name}</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.client}</p>
+                        </div>
+                        <div class="text-[11px] font-mono text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800/80">
+                            ${item.stack}
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800/80 text-xs">
+                            <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> ${item.deadline}</span>
+                            ${stage.next 
+                                ? `<button onclick="moveKanbanStage(${item.id}, '${stage.next}')" class="bubble-btn text-indigo-600 dark:text-indigo-400 hover:underline font-bold">Ke ${stage.next} &rarr;</button>` 
+                                : `<span class="text-emerald-600 dark:text-emerald-400 font-bold">Rilis Selesai</span>`
+                            }
+                        </div>
+                    </div>
+                `).join('');
+
+                if (items.length === 0) {
+                    cardsHtml = `<div class="p-6 text-center border border-dashed border-slate-300 dark:border-slate-800 rounded-2xl text-xs text-slate-400 dark:text-slate-500">Belum ada proyek di kolom ${stage.title}</div>`;
+                }
+
+                board.innerHTML += `
+                    <div class="bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/90 dark:border-slate-800/90 rounded-3xl p-4 flex flex-col gap-3 shadow-sm dark:shadow-none">
+                        <div class="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="p-2 rounded-xl ${stage.badge}">
+                                    <i data-lucide="${stage.icon}" class="w-3.5 h-3.5"></i>
+                                </span>
+                                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200">${stage.title}</h3>
+                            </div>
+                            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${items.length}</span>
+                        </div>
+                        <div class="space-y-3">
+                            ${cardsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+            lucide.createIcons();
+        }
+
+        // Pindah Kolom Kanban
+        function moveKanbanStage(id, nextStage) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+            project.status = nextStage;
+            if (nextStage === 'In Progress' && project.progress < 40) project.progress = 40;
+            if (nextStage === 'Review' && project.progress < 85) project.progress = 85;
+            if (nextStage === 'Done') project.progress = 100;
+
+            renderProjectsTable();
+            showToast(`Proyek "${project.name}" dipindahkan ke ${nextStage}`);
+        }
+
+        // Tambah Progres Proyek (+15%)
+        function boostProgress(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            if (project.progress >= 100) {
+                showToast(`Proyek "${project.name}" sudah 100% selesai!`);
+                return;
+            }
+
+            project.progress = Math.min(100, project.progress + 15);
+            if (project.progress === 100) {
+                project.status = 'Done';
+            } else if (project.progress >= 80) {
+                project.status = 'Review';
+            } else if (project.progress >= 25) {
+                project.status = 'In Progress';
+            }
+
+            renderProjectsTable();
+            showToast(`Progres "${project.name}" diperbarui menjadi ${project.progress}%`);
+        }
+
+        // Filter & Search
+        function filterProjects(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.textContent.trim().includes(category)) {
+                    btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
+                } else {
+                    btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                    btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md', 'shadow-indigo-600/20');
+                }
+            });
+            renderProjectsTable();
+        }
+
+        function handleGlobalSearch(val) {
+            searchQuery = val;
+            renderProjectsTable();
+        }
+
+        // Navigasi Tab (Sinkron Sidebar + MacBook Dock)
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Update Sidebar Active State
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600/10', 'dark:bg-indigo-500/15', 'text-indigo-600', 'dark:text-indigo-300', 'border', 'border-indigo-500/25', 'font-semibold');
+                btn.classList.add('text-slate-600', 'dark:text-slate-400', 'font-medium');
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-indigo-600/10', 'dark:bg-indigo-500/15', 'text-indigo-600', 'dark:text-indigo-300', 'border', 'border-indigo-500/25', 'font-semibold');
+                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400', 'font-medium');
+            }
+
+            // Update MacBook Dock Active Indicator Dot
+            document.querySelectorAll('[data-dock-tab]').forEach(dockBtn => {
+                const dot = dockBtn.querySelector('.dock-dot');
+                if (!dot) return;
+                if (dockBtn.dataset.dockTab === tabId) {
+                    dot.classList.remove('opacity-0');
+                    dot.classList.add('opacity-100');
+                } else {
+                    dot.classList.add('opacity-0');
+                    dot.classList.remove('opacity-100');
+                }
+            });
+
+            const titles = {
+                overview: ['Ringkasan Dasbor', 'Jasa Pengembangan Aplikasi Mobile & Website • Kolaborasi Tim 3 Pengembang'],
+                projects: ['Papan Sprint Kanban', 'Kelola tahapan pengerjaan tim dari Backlog, In Progress, Review hingga Done'],
+                estimator: ['Kalkulator Penawaran Klien', 'Hitung estimasi biaya & durasi pengerjaan aplikasi secara otomatis'],
+                team: ['Anggota Kelompok Pengembang', 'Profil 3 anggota kelompok inti di balik platform DiframaDev'],
+                clients: ['Direktori Klien & Prospek', 'Kelola hubungan dengan klien korporat, UMKM, dan startup'],
+                catalog: ['Katalog Layanan & Paket', 'Daftar paket standar pengembangan Mobile App & Website']
+            };
+
+            document.getElementById('pageTitle').textContent = titles[tabId][0];
+            document.getElementById('pageSubtitle').textContent = titles[tabId][1];
+
+            if (window.innerWidth < 1024) {
+                const sidebar = document.getElementById('sidebar');
+                if (!sidebar.classList.contains('-translate-x-full')) {
+                    toggleSidebar();
+                }
+            }
+            lucide.createIcons();
+        }
+
+        // Toggle Dark / Light Mode
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            showToast(isDark ? 'Mode Gelap (Dark Mode) diaktifkan' : 'Mode Terang (Light Mode) diaktifkan');
+        }
+
+        // Toggle Sidebar Mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Modal Tambah Proyek
+        function openNewProjectModal() {
+            const modal = document.getElementById('newProjectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNewProjectModal() {
+            const modal = document.getElementById('newProjectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitNewProject(e) {
+            e.preventDefault();
+            const name = document.getElementById('projName').value;
+            const client = document.getElementById('projClient').value;
+            const category = document.getElementById('projCategory').value;
+            const stack = document.getElementById('projStack').value;
+            const value = parseInt(document.getElementById('projValue').value, 10);
+            const status = document.getElementById('projStatus').value;
+            const rawDate = document.getElementById('projDeadline').value;
+
+            const dateObj = new Date(rawDate);
+            const formattedDate = dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            let initialProgress = 15;
+            if (status === 'In Progress') initialProgress = 40;
+            if (status === 'Review') initialProgress = 85;
+            if (status === 'Done') initialProgress = 100;
+
+            projects.unshift({
+                id: Date.now(),
+                name,
+                client,
+                category,
+                stack,
+                progress: initialProgress,
+                status,
+                deadline: formattedDate,
+                value
+            });
+
+            closeNewProjectModal();
+            document.getElementById('newProjectForm').reset();
+            renderProjectsTable();
+            showToast(`Proyek baru "${name}" berhasil ditambahkan!`);
+        }
+
+        // Kalkulator Estimasi Harga
+        let latestEstimate = { title: '', price: 0, days: 0, category: 'Website' };
+
+        function calculateEstimate() {
+            const selectedPlatform = document.querySelector('input[name="platform"]:checked');
+            let basePrice = parseInt(selectedPlatform.dataset.price, 10);
+            let baseDays = parseInt(selectedPlatform.dataset.days, 10);
+            const platformLabel = selectedPlatform.parentElement.querySelector('p.font-bold').textContent;
+
+            latestEstimate.category = selectedPlatform.value === 'web_company' ? 'Website' : 'Mobile App';
+            latestEstimate.title = platformLabel;
+
+            const breakdownList = document.getElementById('estBreakdownList');
+            breakdownList.innerHTML = `
+                <li class="flex justify-between text-slate-800 dark:text-slate-200 font-semibold">
+                    <span>• Base: ${platformLabel}</span>
+                    <span class="font-mono">${formatRupiah(basePrice)}</span>
+                </li>
+            `;
+
+            let addonsPrice = 0;
+            let addonsDays = 0;
+
+            document.querySelectorAll('.addon-checkbox:checked').forEach(cb => {
+                const p = parseInt(cb.dataset.price, 10);
+                const d = parseInt(cb.dataset.days, 10);
+                addonsPrice += p;
+                addonsDays += d;
+
+                breakdownList.innerHTML += `
+                    <li class="flex justify-between">
+                        <span>+ ${cb.value}</span>
+                        <span class="font-mono">${formatRupiah(p)}</span>
+                    </li>
+                `;
+            });
+
+            const designSelect = document.getElementById('designLevel');
+            const multiplier = parseFloat(designSelect.value);
+            const designDays = parseInt(designSelect.options[designSelect.selectedIndex].dataset.days, 10);
+
+            const totalPrice = Math.round((basePrice + addonsPrice) * multiplier);
+            const totalDays = baseDays + addonsDays + designDays;
+
+            if (multiplier > 1) {
+                breakdownList.innerHTML += `
+                    <li class="flex justify-between text-indigo-600 dark:text-indigo-400 pt-1 border-t border-slate-200 dark:border-slate-800">
+                        <span>• Multiplier Desain UI/UX (${multiplier}x)</span>
+                        <span class="font-mono">+${Math.round((multiplier - 1) * 100)}%</span>
+                    </li>
+                `;
+            }
+
+            latestEstimate.price = totalPrice;
+            latestEstimate.days = totalDays;
+
+            document.getElementById('estTotalPrice').textContent = formatRupiah(totalPrice);
+            document.getElementById('estTotalDays').textContent = `${totalDays} Hari Kerja`;
+        }
+
+        function copyQuoteToClipboard() {
+            const text = `ESTIMASI PENAWARAN PENGEMBANGAN — DIFRAMADEV (TIM 3 PENGEMBANG)\n` +
+                         `Platform: ${latestEstimate.title}\n` +
+                         `Estimasi Biaya: ${formatRupiah(latestEstimate.price)}\n` +
+                         `Estimasi Waktu: ${latestEstimate.days} Hari Kerja\n` +
+                         `Termasuk: Source Code Penuh, Garansi Maintenance 3 Bulan & Dokumentasi.`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Draft penawaran berhasil disalin ke clipboard!');
+        }
+
+        function convertEstimateToProject() {
+            projects.unshift({
+                id: Date.now(),
+                name: `Proyek ${latestEstimate.title}`,
+                client: "Prospek Klien Baru",
+                category: latestEstimate.category,
+                stack: latestEstimate.category === 'Mobile App' ? 'Flutter + REST API' : 'Next.js + Tailwind',
+                progress: 15,
+                status: 'Backlog',
+                deadline: `${latestEstimate.days} Hari Kerja`,
+                value: latestEstimate.price
+            });
+            renderProjectsTable();
+            switchTab('overview');
+            showToast('Penawaran berhasil dikonversi menjadi proyek baru!');
+        }
+
+        // Toast Notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('-translate-y-12', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('-translate-y-12', 'opacity-0');
+            }, 3000);
+        }
+
+        // Inisialisasi Chart.js
+        function initCharts() {
+            const ctxRev = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctxRev, {
+                type: 'bar',
+                data: {
+                    labels: ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+                    datasets: [
+                        {
+                            label: 'Jasa Mobile App (Juta Rp)',
+                            data: [35, 42, 38, 55, 62, 70],
+                            backgroundColor: '#6366f1',
+                            borderRadius: 10,
+                            barPercentage: 0.55
+                        },
+                        {
+                            label: 'Jasa Website & Web App (Juta Rp)',
+                            data: [22, 28, 34, 30, 41, 45],
+                            backgroundColor: '#22d3ee',
+                            borderRadius: 10,
+                            barPercentage: 0.55
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#0f172a',
+                            titleColor: '#f8fafc',
+                            bodyColor: '#cbd5e1',
+                            borderColor: '#334155',
+                            borderWidth: 1,
+                            padding: 10,
+                            callbacks: {
+                                label: ctx => `${ctx.dataset.label}: Rp ${ctx.raw} Juta`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#94a3b8', font: { size: 11 } }
+                        },
+                        y: {
+                            grid: { color: 'rgba(148, 163, 184, 0.15)' },
+                            ticks: {
+                                color: '#94a3b8',
+                                font: { size: 11 },
+                                callback: val => 'Rp ' + val + ' Jt'
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ctxTech = document.getElementById('techStackChart').getContext('2d');
+            new Chart(ctxTech, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Flutter Mobile', 'Next.js / React', 'Laravel / API', 'Native iOS'],
+                    datasets: [{
+                        data: [38, 29, 21, 12],
+                        backgroundColor: ['#6366f1', '#22d3ee', '#10b981', '#a855f7'],
+                        borderWidth: 0,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '72%',
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // Jalankan saat halaman selesai dimuat
+        window.onload = function() {
+            renderTeamMembers();
+            renderProjectsTable();
+            calculateEstimate();
+            initCharts();
+            initMacBookDock();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
